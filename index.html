@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOKALS &amp; METRICS (LMC) — Branding | Marketing | Growth</title>
+  <meta name="description" content="LOKALS &amp; METRICS (LMC) is a creative marketing and media agency. Product is the king. Storytelling is the difference. Metrics are the measure." />
+  <meta name="keywords" content="Lokals and Metrics, LMC, Branding, Marketing, Growth, Product Marketing, Storytelling, Performance Marketing, Video Production, SEO, GEO" />
+  <meta name="author" content="LOKALS &amp; METRICS" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="LOKALS &amp; METRICS (LMC) — Make Your Brand Impossible To Ignore" />
+  <meta property="og:description" content="We transform products into stories, stories into attention, and attention into measurable business growth." />
+  <meta property="og:image" content="./assets/lmc-logo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LOKALS &amp; METRICS (LMC) — Branding | Marketing | Growth" />
+  <meta name="twitter:description" content="Product is the king. Storytelling is the difference. Metrics are the measure." />
+
+  <!-- Official LMC Logo Favicon (enhanced at runtime with symbol crop) -->
+  <link id="lmc-favicon" rel="icon" type="image/jpeg" href="./assets/lmc-logo.jpg" />
+  <link rel="apple-touch-icon" href="./assets/lmc-logo.jpg" />
+
+  <!-- Google Fonts: Syne (Display), Plus Jakarta Sans (Body), Space Grotesk (Technical/Labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <!-- Import Map for React 18, Framer Motion, HTM -->
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1",
+        "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+        "htm": "https://esm.sh/htm@3.1.1",
+        "framer-motion": "https://esm.sh/framer-motion@11.11.17?external=react,react-dom"
+      }
+    }
+  </script>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- Generate crisp square symbol favicon from the official LMC logo asset -->
+  <script>
+    (function () {
+      const img = new Image();
+      img.onload = function () {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 128;
+          canvas.height = 128;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, 128, 128);
+          const sx = img.width * 0.11;
+          const sy = img.height * 0.21;
+          const sw = img.width * 0.78;
+          const sh = img.height * 0.37;
+          const scale = Math.min(112 / sw, 112 / sh);
+          const dw = sw * scale;
+          const dh = sh * scale;
+          ctx.drawImage(img, sx, sy, sw, sh, (128 - dw) / 2, (128 - dh) / 2, dw, dh);
+          const link = document.getElementById('lmc-favicon');
+          if (link) link.href = canvas.toDataURL('image/png');
+        } catch (_) {}
+      };
+      img.src = './assets/lmc-logo.jpg';
+    })();
+  </script>
+
+  <!-- Application Entry -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
